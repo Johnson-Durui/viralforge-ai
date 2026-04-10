@@ -1,0 +1,3 @@
+-- ViralForge AI seed placeholders.
+-- Migrations and real seed data will be added once campaign, asset,
+-- analytics, and agent-event tables are finalized.

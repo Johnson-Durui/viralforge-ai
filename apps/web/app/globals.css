@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050816;
+  --foreground: #f6f8ff;
+  --panel: rgba(10, 16, 32, 0.72);
+  --panel-strong: rgba(12, 18, 38, 0.92);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #67e8f9;
+  --accent-warm: #ff7b72;
+  --accent-gold: #ffd166;
+  --muted: rgba(232, 238, 255, 0.64);
+  --glow: radial-gradient(circle at top, rgba(103, 232, 249, 0.18), transparent 42%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--foreground);
+  background:
+    var(--glow),
+    radial-gradient(circle at 20% 20%, rgba(255, 123, 114, 0.14), transparent 24%),
+    linear-gradient(180deg, #040713 0%, #071020 48%, #050711 100%);
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.glass-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, #8be9ff 35%, #ffd166 70%, #ff8b7d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
+}
+
