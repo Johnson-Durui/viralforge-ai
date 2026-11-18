@@ -1,26 +1,28 @@
-# ViralForge API
+# ViralForge AI API (v0.2.0)
 
-FastAPI service layer for orchestration, agent execution, campaign history, and realtime events.
+FastAPI multi-agent marketing orchestration, SSE execution streaming, local campaign persistence, and executive playbook export service.
 
-## Planned Responsibilities
+## Key Capabilities
 
-- Accept new campaign briefs from the Next.js dashboard
-- Build the 7-agent CrewAI runtime
-- Stream agent progress, messages, and generated assets
-- Persist campaign history and analytics to Supabase
-- Expose publishing and optimization hooks for future integrations
+- **7-Agent Marketing Pipeline**: `Market Strategist` → `Audience Psychologist` → `Hook Architect` → `Copywriter` → `Visual Director` → `Channel Growth Planner` → `Performance Analyst`.
+- **Context-Adaptive Offline Engine**: Generates dynamic positioning, ICP personas, scored hooks, 6 channel-native copy/visual assets, exact USD budget allocations, and KPI/ROAS projections without requiring external API keys.
+- **Live xAI / OpenAI-Compatible Provider**: Automatically activates when `XAI_API_KEY` is configured (`XAI_BASE_URL`, `XAI_MODEL`), with graceful fallback to the adaptive engine on upstream errors.
+- **Real-Time SSE Stream**: `POST /api/campaigns/stream` emits per-agent start, progress, artifact, and completion events.
+- **Persistence & Export**: `GET /api/campaigns`, `GET /api/campaigns/{campaign_id}`, and `GET /api/campaigns/{campaign_id}/export?format=markdown|json`.
 
-## Current Upgrade State
-
-- `POST /api/campaigns/preview` now prefers a live xAI response when `XAI_API_KEY` is configured.
-- The live orchestration prompt uses the seven ViralForge agents and asks xAI to return structured campaign JSON.
-- If xAI is unavailable or returns malformed output, the API falls back to the internal demo campaign payload so the UI still works.
-
-## Local Development
+## Quick Start
 
 ```bash
+cd apps/api
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # Windows: .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+## Run Tests & Linter
+
+```bash
+python -m pytest tests -v
+python -m ruff check .
 ```

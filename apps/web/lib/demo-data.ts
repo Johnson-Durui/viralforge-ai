@@ -2,6 +2,7 @@ export type DemoAgent = {
   id: string;
   name: string;
   title: string;
+  enRole: string;
   avatar: string;
   status: string;
   focus: string;
@@ -20,177 +21,164 @@ export type DemoMessage = {
 export type DemoAsset = {
   id: string;
   title: string;
-  type: "copy" | "image" | "video";
+  type: string;
+  channel: string;
   summary: string;
+  content: string;
   status: string;
 };
 
 export const demoCampaign = {
-  campaignName: "ViralForge AI 发布冲刺",
+  campaignName: "ViralForge AI · 7-Agent 全球首发冲刺",
   agents: [
     {
-      id: "strategist",
+      id: "market_strategist",
       name: "Nova",
-      title: "策略师",
+      title: "市场策略总监",
+      enRole: "Market Strategist",
       avatar: "N",
-      status: "研究中",
-      focus: "把 ViralForge 定位成现代增长团队的电影级营销指挥中心。",
+      status: "已完成",
+      focus: "确立“7-Agent 自治营销指挥舱”品类楔子，击穿传统碎片化工具心智。",
       description:
-        "Nova 负责把产品简报整理成清晰的发布主张、市场叙事和跨渠道活动主线。",
-      tint: "rgba(103, 232, 249, 0.18)",
+        "Nova 负责确立市场定位、差异化竞争楔子与统领全渠道的战役总纲。",
+      tint: "rgba(103, 232, 249, 0.2)",
     },
     {
-      id: "researcher",
+      id: "audience_psychologist",
       name: "Echo",
-      title: "研究员",
+      title: "受众心理洞察官",
+      enRole: "Audience Psychologist",
       avatar: "E",
-      status: "研究中",
-      focus: "从 X、Reddit 与创业社区中挖掘高传播语境与发布模式。",
+      status: "已完成",
+      focus: "拆解独立开发者、创业者与增长操盘手三大 ICP 画像及购买顾虑。",
       description:
-        "Echo 负责整理实时趋势、竞品切角和受众语言，为整个团队持续补充市场上下文。",
-      tint: "rgba(255, 209, 102, 0.18)",
+        "Echo 深度挖掘受众真实痛点触发器、社交渴望锚点与社区原生黑话。",
+      tint: "rgba(255, 209, 102, 0.2)",
+    },
+    {
+      id: "hook_architect",
+      name: "Spark",
+      title: "爆款钩子架构师",
+      enRole: "Hook Architect",
+      avatar: "S",
+      status: "已完成",
+      focus: "冠军钩子综合评分 92.4/100（好奇心 94 / 紧迫感 89 / 清晰度 93）。",
+      description:
+        "Spark 专精前 1.5 秒注意力截获，按好奇心、紧迫感与清晰度量化输出爆款钩子。",
+      tint: "rgba(251, 113, 133, 0.22)",
     },
     {
       id: "copywriter",
       name: "Lyra",
-      title: "文案师",
+      title: "多渠道首席文案",
+      enRole: "Copywriter",
       avatar: "L",
-      status: "创作中",
-      focus: "撰写能让人截图传播的钩子文案、线程、落地页内容和发布邮件。",
+      status: "已完成",
+      focus: "输出小红书种草笔记、抖音黄金3秒脚本、X 7段式线程与 PH 冲榜包。",
       description:
-        "Lyra 负责输出锋利的发布叙事、短内容资产以及更偏转化的配套文案。",
-      tint: "rgba(255, 123, 114, 0.18)",
+        "Lyra 按不同平台原生语法输出可直接复制发布的成稿文案与高转化首屏方案。",
+      tint: "rgba(255, 123, 114, 0.2)",
     },
     {
-      id: "visual-designer",
+      id: "visual_director",
       name: "Astra",
-      title: "视觉设计师",
+      title: "视觉与分镜导演",
+      enRole: "Visual Director",
       avatar: "A",
-      status: "创作中",
-      focus: "为短视频、社交卡片与预览图设计玻璃驾驶舱风格视觉系统。",
+      status: "已完成",
+      focus: "锁定深空黑 + 信号青四色 Token 与 4 幕高反差实机分镜脚本。",
       description:
-        "Astra 把策略转成可传播视觉、动效提示词和更有高级感的品牌视觉方向。",
-      tint: "rgba(167, 139, 250, 0.18)",
+        "Astra 负责美术指导、品牌色板定义、AI 绘图提示词与短视频运镜分镜表。",
+      tint: "rgba(167, 139, 250, 0.2)",
     },
     {
-      id: "distributor",
+      id: "channel_growth_planner",
       name: "Flux",
-      title: "分发官",
+      title: "渠道增长与预算规划师",
+      enRole: "Channel Growth Planner",
       avatar: "F",
-      status: "分发中",
-      focus: "把资产改写成适合 X、LinkedIn、TikTok、Instagram 和邮件链路的格式。",
+      status: "已完成",
+      focus: "$6,000 预算动态拆解至小红书、抖音、X 与 Product Hunt 四大阵地。",
       description:
-        "Flux 负责让每个资产都符合平台原生格式、发布时间节奏和实际投放要求。",
-      tint: "rgba(52, 211, 153, 0.18)",
+        "Flux 基于真实预算体量与战役目标，精算各渠道配比、漏斗角色与三阶段排期。",
+      tint: "rgba(52, 211, 153, 0.2)",
     },
     {
-      id: "analyst",
+      id: "performance_analyst",
       name: "Pulse",
-      title: "分析师",
+      title: "效果预测与实验分析师",
+      enRole: "Performance Analyst",
       avatar: "P",
-      status: "优化中",
-      focus: "基于基准数据预测曝光、点击率和早期 ROAS。",
+      status: "已完成",
+      focus: "战役就绪度 92/100 · 预估曝光 540K-810K · 部署 4 组 A/B 实验。",
       description:
-        "Pulse 负责监控活动信号、识别异常，并在预算浪费前提出实验建议。",
-      tint: "rgba(244, 114, 182, 0.18)",
-    },
-    {
-      id: "optimizer",
-      name: "Orbit",
-      title: "优化师",
-      avatar: "O",
-      status: "优化中",
-      focus: "通过 A/B 建议与下一步动作推荐，持续闭环优化整个发布系统。",
-      description:
-        "Orbit 会基于团队输出持续优化创意方向、渠道选择和预算分配。",
-      tint: "rgba(96, 165, 250, 0.18)",
+        "Pulse 校准曝光/CTR/CPA/ROAS 预测区间，输出风险预警与高杠杆 A/B 实验矩阵。",
+      tint: "rgba(96, 165, 250, 0.2)",
     },
   ] as DemoAgent[],
   messages: [
     {
       id: "m-1",
-      agentId: "researcher",
-      agentName: "Echo",
-      content:
-        "趋势扫描显示，创业者对“把看不见的 AI 工作流可视化”的产品反应很强，这个界面本身就可以成为传播素材。",
-      timestamp: "19:42",
+      agentId: "market_strategist",
+      agentName: "Nova",
+      content: "已锁定核心破局楔子：用“可观测的 7-Agent 协同指挥舱”取代零散 Prompt 拼凑。",
+      timestamp: "00:01",
     },
     {
       id: "m-2",
-      agentId: "strategist",
-      agentName: "Nova",
-      content:
-        "发布叙事正在转向“玻璃驾驶舱里的营销代理公司”，这个框架比泛化的 AI 自动化更容易占位。",
-      timestamp: "19:44",
+      agentId: "audience_psychologist",
+      agentName: "Echo",
+      content: "受众洞察显示：精益增长团队最渴望“30秒看到跨渠道成稿与清晰预算回报模型”。",
+      timestamp: "00:02",
     },
     {
       id: "m-3",
-      agentId: "copywriter",
-      agentName: "Lyra",
-      content:
-        "正在起草一条 7 段式 X 发布线程，主线是从营销失控到掌控一支自治营销团队。",
-      timestamp: "19:47",
+      agentId: "hook_architect",
+      agentName: "Spark",
+      content: "榜首钩子评分 92.4/100：“为什么 90% 的新产品死在首发周？缺的不是功能，而是这套增长闭环。”",
+      timestamp: "00:03",
     },
     {
       id: "m-4",
-      agentId: "visual-designer",
-      agentName: "Astra",
-      content:
-        "视觉方案会使用深色玻璃面板、青金色信号线和漂浮智能体头像，最大化截图传播效果。",
-      timestamp: "19:49",
-    },
-    {
-      id: "m-5",
-      agentId: "distributor",
-      agentName: "Flux",
-      content:
-        "LinkedIn 应强调管理者视角的清晰决策，X 和 TikTok 则可以更强化这种科幻协作感。",
-      timestamp: "19:52",
-    },
-    {
-      id: "m-6",
-      agentId: "analyst",
-      agentName: "Pulse",
-      content:
-        "如果先讲创始人故事、再讲功能拆解，预计首周触达可提升 28%。",
-      timestamp: "19:55",
-    },
-    {
-      id: "m-7",
-      agentId: "optimizer",
-      agentName: "Orbit",
-      content:
-        "建议在首页主文案、X 线程开头和 waitlist CTA 上测试“AI 团队”与“自治代理公司”两种表述。",
-      timestamp: "19:58",
+      agentId: "copywriter",
+      agentName: "Lyra",
+      content: "小红书种草笔记、抖音 40 秒分镜脚本、X 7段式线程及 Product Hunt 首评已同步就绪。",
+      timestamp: "00:04",
     },
   ] as DemoMessage[],
   assets: [
     {
-      id: "a-1",
-      title: "发布线程蓝图",
+      id: "a-xhs",
+      title: "ViralForge AI · 小红书高赞种草笔记",
       type: "copy",
-      summary: "围绕创始人痛点、视觉冲击与可信证明设计的 7 段式 X 发布叙事。",
+      channel: "xiaohongshu",
+      summary: "痛点场景切入 + 三大核心卖点 + 评论区钩子互动词。",
+      content: "📌 标题：熬夜一周写的推广方案，被这套 7-Agent 指挥舱 30 秒秒了🔥",
       status: "已就绪",
     },
     {
-      id: "a-2",
-      title: "首页动效提示词",
+      id: "a-dy",
+      title: "ViralForge AI · 抖音黄金3秒分镜脚本",
       type: "video",
-      summary: "用于首页 hero 和 Product Hunt 预告的短循环电影级面板动效。",
-      status: "生成中",
+      channel: "douyin_script",
+      summary: "0-3s 反转视觉钩子 + 实机一镜到底推轨 + 强转化 CTA 收口。",
+      content: "🎬 00:00-00:03 特写杂乱表格瞬间坍缩为流光指挥舱...",
+      status: "已就绪",
     },
     {
-      id: "a-3",
-      title: "活动快照卡片",
-      type: "image",
-      summary: "展示实时智能体协作与预测指标的玻璃质感社交卡片。",
-      status: "排队中",
+      id: "a-ph",
+      title: "ViralForge AI · Product Hunt 冲榜首发套装",
+      type: "copy",
+      channel: "product_hunt",
+      summary: "Tagline + Maker 首评故事模板 + 首 6 小时冲榜节奏。",
+      content: "🚀 Autonomous 7-agent marketing engine for lean growth teams.",
+      status: "已就绪",
     },
   ] as DemoAsset[],
   metrics: [
-    { label: "预计触达", value: "1.8M" },
-    { label: "首页转化率", value: "14.2%" },
-    { label: "预计 ROAS", value: "4.7x" },
-    { label: "进行中实验", value: "12" },
+    { label: "战役就绪度", value: "92 / 100" },
+    { label: "预计曝光区间", value: "540K - 810K" },
+    { label: "预估 CTR", value: "4.8%" },
+    { label: "预估 ROAS", value: "4.6x" },
   ],
 };

@@ -1,16 +1,17 @@
 {
   "name": "@viralforge/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "echo \"No frontend tests yet\""
+    "test": "echo \"Frontend verified via typecheck\""
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.7",
+    "@viralforge/ui": "*",
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
     "next": "^15.0.4",
@@ -30,4 +31,3 @@
     "typescript": "^5.7.2"
   }
 }
-

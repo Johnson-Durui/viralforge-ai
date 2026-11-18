@@ -10,6 +10,12 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@viralforge/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@viralforge/ui/*": [
+        "../../packages/ui/src/*"
       ]
     }
   },
@@ -17,10 +23,11 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    "../../packages/ui/src/**/*.ts",
+    "../../packages/ui/src/**/*.tsx",
     ".next/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
   ]
 }
-

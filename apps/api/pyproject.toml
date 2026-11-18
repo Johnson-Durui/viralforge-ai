@@ -4,19 +4,22 @@ build-backend = "hatchling.build"
 
 [project]
 name = "viralforge-api"
-version = "0.1.0"
-description = "FastAPI orchestration layer for ViralForge AI"
+version = "0.2.0"
+description = "Multi-agent marketing orchestration & campaign intelligence API for ViralForge AI"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "crewai>=0.79.4,<1.0.0",
   "fastapi>=0.115.5,<1.0.0",
   "httpx>=0.28.0,<1.0.0",
   "pydantic-settings>=2.6.1,<3.0.0",
+  "sse-starlette>=2.1.3,<3.0.0",
   "uvicorn[standard]>=0.32.0,<1.0.0"
 ]
 
 [project.optional-dependencies]
+crew = [
+  "crewai>=0.79.4,<1.0.0"
+]
 dev = [
   "mypy>=1.13.0,<2.0.0",
   "pytest>=8.3.3,<9.0.0",
@@ -27,6 +30,7 @@ dev = [
 packages = ["app"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.ruff]
@@ -40,4 +44,3 @@ select = ["E", "F", "I", "B", "UP"]
 python_version = "3.11"
 strict = true
 warn_unused_configs = true
-

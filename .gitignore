@@ -9,13 +9,15 @@ build
 .env.*.local
 coverage
 __pycache__
+*.py[cod]
 .pytest_cache
 .ruff_cache
 .mypy_cache
 .venv
 apps/api/.venv
+apps/api/.data
+.data
 apps/web/.next
 *.tsbuildinfo
 apps/web/tsconfig.tsbuildinfo
 supabase/.temp
-

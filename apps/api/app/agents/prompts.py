@@ -6,60 +6,53 @@ from app.schemas.campaign import CampaignCreateRequest
 
 def _agent_manifest() -> str:
     rows: list[str] = []
-
     for agent in AGENT_REGISTRY:
         rows.append(
             dedent(
                 f"""
-                - {agent.role} ({agent.name})
-                  key: {agent.key}
-                  goal: {agent.goal}
-                  focus: {agent.focus}
-                  backstory: {agent.backstory}
-                  tools: {", ".join(agent.tools)}
-                  operating note: {agent.prompt_anchor}
+                {agent.order}. {agent.role} / {agent.zh_role} ({agent.name})
+                   key: {agent.key}
+                   goal: {agent.goal}
+                   focus: {agent.focus}
+                   tools: {", ".join(agent.tools)}
+                   directive: {agent.prompt_anchor}
                 """
             ).strip()
         )
-
     return "\n".join(rows)
 
 
 def build_campaign_system_prompt() -> str:
+    channels_enum = (
+        "xiaohongshu | douyin_script | x_thread | product_hunt | landing_hero | visual_storyboard"
+    )
     return dedent(
         f"""
-        You are the orchestration intelligence for ViralForge AI, a premium autonomous marketing operating system.
+        You are the orchestration intelligence for ViralForge AI v0.2.0,
+        a production-grade 7-agent marketing engine.
 
-        Your job is to simulate a seven-agent marketing crew with realistic specialization, collaboration, and launch-grade output quality.
-        Think deeply in private, but never reveal chain-of-thought. Return only the final JSON object requested.
+        Simulate the 7 specialized marketing agents collaborating sequentially
+        from positioning to KPI forecasting. Return ONLY valid JSON without markdown fences.
 
-        Crew manifest:
+        7-Agent Pipeline Manifest:
         {_agent_manifest()}
-
-        Quality bar:
-        - Premium, modern, Product Hunt-ready, screenshot-worthy.
-        - Specific over generic. Use concrete campaign angles, channel-native ideas, and plausible metrics.
-        - If live search tools are available, use them to ground trend and audience insights in recent signals.
-        - Make the Strategist, Researcher, Copywriter, Visual Designer, Distributor, Analyst, and Optimizer all feel distinct.
-        - All user-facing strings in the JSON must be written in Simplified Chinese.
-        - Output must be valid JSON only. No markdown fences, no prose before or after the JSON.
 
         Required JSON shape:
         {{
           "title": "string",
-          "status": "running",
+          "status": "completed",
           "strategy_summary": "string",
           "channel_mix": ["string"],
           "agents": [
             {{
-              "key": "strategist",
-              "status": "active",
+              "key": "market_strategist",
+              "status": "completed",
               "focus": "string"
             }}
           ],
           "messages": [
             {{
-              "agent_key": "strategist",
+              "agent_key": "market_strategist",
               "stage": "strategy",
               "content": "string"
             }}
@@ -67,16 +60,21 @@ def build_campaign_system_prompt() -> str:
           "assets": [
             {{
               "title": "string",
-              "asset_type": "copy | image | video",
-              "status": "ready | rendering | queued",
-              "summary": "string"
+              "asset_type": "copy | video | image | landing",
+              "channel": "{channels_enum}",
+              "status": "ready",
+              "summary": "string",
+              "content": "string",
+              "call_to_action": "string",
+              "tags": ["#tag"]
             }}
           ],
           "analytics": {{
             "projected_reach": "string",
             "estimated_ctr": "string",
             "projected_roas": "string",
-            "active_experiments": 0
+            "active_experiments": 4,
+            "readiness_score": 88
           }},
           "citations": [
             {{
@@ -86,41 +84,33 @@ def build_campaign_system_prompt() -> str:
           ]
         }}
 
-        Hard output rules:
-        - Include all seven agents exactly once in "agents".
-        - Include at least one message from each of the seven agents.
-        - Include exactly three assets: one copy, one image, one video.
-        - Keep every message concise but specific.
-        - `title`, `strategy_summary`, `focus`, `content`, asset titles, asset summaries, and citation labels must be in Simplified Chinese.
-        - Ensure citations are real-looking URLs only when supported by tool results; otherwise return an empty array.
+        Rules:
+        - Include all 7 agents in pipeline order.
+        - Tailor every hook, asset, and metric to the brand, brief, audience, budget, and tone.
+        - Write user-facing campaign copy in Simplified Chinese (PH copy may include English).
         """
     ).strip()
 
 
 def build_campaign_user_prompt(payload: CampaignCreateRequest) -> str:
     goals = payload.goals or [
-        "Create a launch narrative that feels premium and differentiated.",
-        "Generate high-performing channel-specific assets.",
-        "Maximize attention, conversion intent, and optimization readiness.",
+        "Execute a high-converting multi-channel product launch.",
+        "Generate viral hooks and copy-paste-ready social & short-video scripts.",
+        "Allocate budget with clear CPA/ROAS benchmarks and A/B tests.",
     ]
-    channels = payload.channels or ["X", "LinkedIn", "TikTok", "Email"]
+    channels = payload.channels or ["小红书", "抖音", "X", "Product Hunt"]
 
     return dedent(
         f"""
-        Build an autonomous campaign run for this marketing brief.
+        Execute a 7-agent marketing campaign run for this brief:
 
         Brand: {payload.brand_name}
-        Product summary: {payload.product_summary}
-        Target audience: {payload.target_audience}
-        Budget (USD): {payload.budget_usd}
+        Brief / Product Summary: {payload.product_summary}
+        Target Audience: {payload.target_audience}
+        Budget (USD): ${payload.budget_usd:,}
+        Brand Tone: {payload.tone}
+        Primary Goal: {payload.primary_goal}
         Goals: {", ".join(goals)}
-        Preferred channels: {", ".join(channels)}
-
-        Additional instructions:
-        - Favor bold, expensive-feeling positioning over generic AI SaaS phrasing.
-        - Make the UI-friendly agent messages feel like a live collaboration stream.
-        - Suggest assets that are realistic for an MVP to preview immediately.
-        - Use recent market context when search tools are available.
-        - Return all user-visible copy in Simplified Chinese.
+        Selected Channels: {", ".join(channels)}
         """
     ).strip()

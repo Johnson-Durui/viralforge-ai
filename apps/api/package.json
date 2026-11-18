@@ -1,12 +1,12 @@
 {
   "name": "@viralforge/api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "python3 -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
-    "build": "python3 -m py_compile app/main.py app/core/config.py app/api/routes/health.py app/api/routes/campaigns.py app/schemas/campaign.py app/agents/registry.py app/agents/prompts.py app/orchestration/crew.py app/services/demo_campaigns.py app/services/xai_client.py app/services/campaign_runner.py",
-    "lint": "python3 -m py_compile app/main.py app/core/config.py app/api/routes/health.py app/api/routes/campaigns.py app/schemas/campaign.py app/agents/registry.py app/agents/prompts.py app/orchestration/crew.py app/services/demo_campaigns.py app/services/xai_client.py app/services/campaign_runner.py",
-    "typecheck": "python3 -m py_compile app/main.py app/core/config.py app/api/routes/health.py app/api/routes/campaigns.py app/schemas/campaign.py app/agents/registry.py app/agents/prompts.py app/orchestration/crew.py app/services/demo_campaigns.py app/services/xai_client.py app/services/campaign_runner.py",
-    "test": "python3 -m py_compile app/main.py app/core/config.py app/api/routes/health.py app/api/routes/campaigns.py app/schemas/campaign.py app/agents/registry.py app/agents/prompts.py app/orchestration/crew.py app/services/demo_campaigns.py app/services/xai_client.py app/services/campaign_runner.py"
+    "build": "python3 -m compileall -q app",
+    "lint": "python3 -m ruff check app tests",
+    "typecheck": "python3 -m compileall -q app",
+    "test": "python3 -m pytest"
   }
 }
